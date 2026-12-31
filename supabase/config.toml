@@ -1,0 +1,5 @@
+[functions.applebook-ai]
+verify_jwt = true
+
+[functions.cleanup-expired-stories]
+verify_jwt = false

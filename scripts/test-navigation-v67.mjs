@@ -1,0 +1,14 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const shell = await readFile(new URL('../applebook-tg-shell.js', import.meta.url), 'utf8');
+const css = await readFile(new URL('../applebook-tg.css', import.meta.url), 'utf8');
+const hub = await readFile(new URL('../applebook-v63.js', import.meta.url), 'utf8');
+assert.ok(shell.includes(`data-tab="'+t[0]+'"`), 'every nav item must expose a stable data-tab target');
+assert.ok(shell.includes("b.addEventListener('click'") && shell.includes("name==='plus'") && shell.includes('window.ABv63.open()'), 'AppleBook+ must be opened by a delegated click handler');
+assert.ok(shell.includes('window.TG.tab(name)'), 'regular tabs must route through TG.tab');
+assert.ok(hub.includes('window.openAppleBookPlus=openHub'), 'the feature hub must expose a stable public open function');
+assert.ok(hub.includes('Supabase не подключён'), 'missing Supabase must produce a visible actionable error');
+assert.ok(css.includes('.tg-thumb{display:none!important}'), 'the drifting overlay thumb must not obscure tab hit areas');
+assert.ok(css.includes('user-select:none'), 'navigation labels must not be accidentally selected');
+assert.match(css, /\.tg-tab\.on\{[\s\S]*?background:linear-gradient/, 'active styling must belong to the selected tab');
+console.log('v67 navigation and AppleBook+ interaction checks passed.');
